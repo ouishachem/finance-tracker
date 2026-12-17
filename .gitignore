@@ -1,0 +1,15 @@
+# Файлы баз данных создаются при запуске и в репозиторий не попадают
+data/*.db
+*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
