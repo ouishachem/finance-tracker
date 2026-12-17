@@ -104,6 +104,8 @@ class SearchIntegrationTests(unittest.TestCase):
                          ["такси домой", "Пятёрочка"])
         self.assertEqual(self.comments(text="ТАКСИ"), ["такси домой"])
         self.assertEqual(self.comments(text="продукт"), ["Магнит", "Пятёрочка"])
+        # Регистр кириллицы не важен (дефект встроенной LOWER() найден этим тестом).
+        self.assertEqual(self.comments(text="мАГНИТ"), ["Магнит"])
 
     def test_tc21_combined_conditions_and_no_results(self):
         self.assertEqual(self.comments(kind="expense", min_cents=100_000), ["Магнит"])

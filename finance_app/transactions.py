@@ -85,7 +85,7 @@ def build_search_query(user_id: int, flt: TransactionFilter) -> tuple[str, list]
         conditions.append("t.amount_cents <= ?")
         params.append(flt.max_cents)
     if flt.text.strip():
-        conditions.append("(LOWER(t.comment) LIKE ? OR LOWER(c.name) LIKE ?)")
+        conditions.append("(py_lower(t.comment) LIKE ? OR py_lower(c.name) LIKE ?)")
         pattern = f"%{flt.text.strip().lower()}%"
         params.extend([pattern, pattern])
 

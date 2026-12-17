@@ -45,6 +45,10 @@ CREATE INDEX IF NOT EXISTS idx_transactions_user_date
 """
 
 
+def _lower(value: str | None) -> str | None:
+    return value.lower() if isinstance(value, str) else value
+
+
 class Database:
     """Обёртка над файлом SQLite. Каждый вызов connection() — короткое соединение."""
 
@@ -64,6 +68,9 @@ class Database:
         conn = sqlite3.connect(self.path)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys = ON")
+        # Встроенная LOWER() в SQLite не переводит в нижний регистр кириллицу,
+        # поэтому для поиска без учёта регистра регистрируем функцию на Python.
+        conn.create_function("py_lower", 1, _lower, deterministic=True)
         try:
             yield conn
             conn.commit()
