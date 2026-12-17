@@ -169,6 +169,7 @@ class OperationsTab(ttk.Frame):
         self.amount_var.set(format_amount(transaction.amount_cents, with_currency=False))
         self.date_var.set(format_date(transaction.op_date))
         self.comment_var.set(transaction.comment)
+        self.error_label.configure(text="")
         self.form.configure(text="Редактирование операции")
         self.save_button.configure(text="Сохранить изменения")
         self.cancel_button.pack(side="left", padx=(6, 0))
